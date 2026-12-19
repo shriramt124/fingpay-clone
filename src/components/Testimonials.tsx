@@ -1,9 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { featuredTestimonial, testimonials } from "@/lib/fingpay";
+import type { Testimonial } from "@/lib/fingpay";
+import type { Featured } from "@/lib/content/public";
 
-export default function Testimonials() {
+// Quotes shorter than this fit in the card, so “Read more” would do nothing.
+const LONG_QUOTE = 700;
+
+export default function Testimonials({
+  featured,
+  testimonials,
+}: {
+  featured: Featured | null;
+  testimonials: Testimonial[];
+}) {
   const [expanded, setExpanded] = useState<Set<number>>(new Set());
 
   function toggle(index: number) {
@@ -22,32 +32,36 @@ export default function Testimonials() {
           What our Partners say
         </h2>
 
-        <div className="partners-video">
-          <iframe
-            src={`https://www.youtube.com/embed/${featuredTestimonial.videoId}?controls=1&rel=0&playsinline=0`}
-            title="SATIN CREDITCARE NETWORK LTD | Video Testimonial By Gaurav Gupta, Head Operational Excellence"
-            loading="lazy"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-          />
-        </div>
+        {featured && featured.videoId && (
+          <div className="partners-video">
+            <iframe
+              src={`https://www.youtube.com/embed/${encodeURIComponent(featured.videoId)}?controls=1&rel=0&playsinline=0`}
+              title={`Video testimonial by ${featured.name}, ${featured.role}, ${featured.org}`}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        )}
 
-        <figure className="featured-quote">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={featuredTestimonial.photo}
-            alt={`${featuredTestimonial.name}, ${featuredTestimonial.role}, ${featuredTestimonial.org}`}
-            className="featured-photo"
-          />
-          <figcaption className="featured-body">
-            <blockquote>
-              <p>{featuredTestimonial.quote}</p>
-            </blockquote>
-            <p className="featured-name">{featuredTestimonial.name}</p>
-            <p className="featured-role">{featuredTestimonial.role}</p>
-            <p className="featured-org">{featuredTestimonial.org}</p>
-          </figcaption>
-        </figure>
+        {featured && (
+          <figure className="featured-quote">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={featured.photo}
+              alt={`${featured.name}, ${featured.role}, ${featured.org}`}
+              className="featured-photo"
+            />
+            <figcaption className="featured-body">
+              <blockquote>
+                <p>{featured.quote}</p>
+              </blockquote>
+              <p className="featured-name">{featured.name}</p>
+              <p className="featured-role">{featured.role}</p>
+              <p className="featured-org">{featured.org}</p>
+            </figcaption>
+          </figure>
+        )}
 
         <div
           className="testimonial-track"
@@ -82,18 +96,20 @@ export default function Testimonials() {
                     <p className="testimonial-role">{item.role}</p>
                   </div>
                 </header>
-                <p className="testimonial-stars" aria-label="Rated 5 out of 5">
+                <p className="testimonial-stars" role="img" aria-label="Rated 5 out of 5">
                   <span aria-hidden="true">★★★★★</span>
                 </p>
                 <p className="testimonial-quote">{item.quote}</p>
-                <button
-                  type="button"
-                  className="testimonial-more"
-                  aria-expanded={isOpen}
-                  onClick={() => toggle(index)}
-                >
-                  {isOpen ? "Read less" : "Read more"}
-                </button>
+                {item.quote.length > LONG_QUOTE && (
+                  <button
+                    type="button"
+                    className="testimonial-more"
+                    aria-expanded={isOpen}
+                    onClick={() => toggle(index)}
+                  >
+                    {isOpen ? "Read less" : "Read more"}
+                  </button>
+                )}
               </article>
             );
           })}

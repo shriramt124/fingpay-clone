@@ -1,7 +1,9 @@
 import Link from "next/link";
+import SiteChrome from "@/components/SiteChrome";
 
 export default function NotFound() {
   return (
+    <SiteChrome>
     <section className="not-found">
       <div className="container">
         <h1>Page not found</h1>
@@ -11,5 +13,6 @@ export default function NotFound() {
         </Link>
       </div>
     </section>
+    </SiteChrome>
   );
 }

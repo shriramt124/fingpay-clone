@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ecosystemStats, job } from "@/lib/fingpay";
+import { ecosystemStats } from "@/lib/fingpay";
+import type { Job } from "@/lib/content/public";
 import ActionButton from "./ActionButton";
 import Icon from "./Icon";
 import { onTablistKeyDown } from "@/lib/tabKeys";
@@ -12,7 +13,7 @@ const tabs = [
   { id: "csr", label: "CSR Partner" },
 ];
 
-export default function EcosystemTabs() {
+export default function EcosystemTabs({ jobs }: { jobs: Job[] }) {
   const [active, setActive] = useState("client");
 
   return (
@@ -115,36 +116,44 @@ export default function EcosystemTabs() {
                 Be part of a dynamic fintech team &amp; believes at full individual
                 ownership and shaping the future of digital payments.
               </p>
-              <article className="job-card">
-                <div className="job-head">
-                  <span className="job-status">
-                    <span className="job-dot" aria-hidden="true" />
-                    Active
-                  </span>
-                  <span className="job-location">
-                    {job.location} <span aria-hidden="true">|</span> {job.mode}
-                  </span>
+              {jobs.length === 0 ? (
+                <p className="eco-copy">There are no open positions right now. Please check back soon.</p>
+              ) : (
+                <div className="job-list">
+                  {jobs.map((job) => (
+                  <article className="job-card" key={`${job.title}-${job.url}`}>
+                    <div className="job-head">
+                      <span className="job-status">
+                        <span className="job-dot" aria-hidden="true" />
+                        Active
+                      </span>
+                      <span className="job-location">
+                        {job.location} <span aria-hidden="true">|</span> {job.mode}
+                      </span>
+                    </div>
+                    <h4>{job.title}</h4>
+                    <dl className="job-meta">
+                      <div>
+                        <dt>Employment Type:</dt>
+                        <dd>{job.type}</dd>
+                      </div>
+                      <div>
+                        <dt>Experience:</dt>
+                        <dd>{job.experience}</dd>
+                      </div>
+                    </dl>
+                    <a
+                      className="fp-btn fp-btn-red"
+                      href={job.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View Details
+                    </a>
+                  </article>
+                  ))}
                 </div>
-                <h4>{job.title}</h4>
-                <dl className="job-meta">
-                  <div>
-                    <dt>Employment Type:</dt>
-                    <dd>{job.type}</dd>
-                  </div>
-                  <div>
-                    <dt>Experience:</dt>
-                    <dd>{job.experience}</dd>
-                  </div>
-                </dl>
-                <a
-                  className="fp-btn fp-btn-red"
-                  href={job.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  View Details
-                </a>
-              </article>
+              )}
             </div>
             <div className="eco-photo-collage">
               {/* eslint-disable-next-line @next/next/no-img-element */}

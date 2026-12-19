@@ -126,6 +126,9 @@ export default function Footer() {
               <Link href="/#media">Media Insights</Link>
             </li>
             <li>
+              <Link href="/blog">Blog</Link>
+            </li>
+            <li>
               <ActionButton action="paths" className="footer-link-btn">
                 Developer Sections
               </ActionButton>

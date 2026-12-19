@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { clientLogos } from "@/lib/fingpay";
-
-export default function LogoMarquee() {
+export default function LogoMarquee({ logos }: { logos: string[] }) {
   const [paused, setPaused] = useState(false);
+
+  if (logos.length === 0) return null;
 
   return (
     <div className="logo-marquee-wrap">
@@ -30,7 +30,7 @@ export default function LogoMarquee() {
         <div className="logo-track">
           {[0, 1].map((copy) => (
             <div className="logo-set" key={copy} aria-hidden={copy === 1}>
-              {clientLogos.map((src, index) => (
+              {logos.map((src, index) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
                   key={`${copy}-${src}`}

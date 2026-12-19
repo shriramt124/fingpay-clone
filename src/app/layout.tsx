@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Roboto } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import ContactDialog from "@/components/ContactDialog";
-import PathsDialog from "@/components/PathsDialog";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -39,14 +35,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${roboto.variable}`}>
       <body id="top">
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <ContactDialog />
-        <PathsDialog />
+        {children}
       </body>
     </html>
   );

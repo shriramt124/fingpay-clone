@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { mediaPosts } from "@/lib/fingpay";
 
-export default function MediaGrid() {
+export default function MediaGrid({ posts: mediaPosts }: { posts: { title: string; image: string }[] }) {
   const [flipped, setFlipped] = useState<number | null>(null);
   const [message, setMessage] = useState("");
+
+  if (mediaPosts.length === 0) return null;
 
   return (
     <section className="media-section" id="media" aria-labelledby="media-title">
@@ -35,7 +36,7 @@ export default function MediaGrid() {
               <div className="flip-inner">
                 <div className="flip-face flip-front">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={post.image} alt={post.title} />
+                  <img src={post.image} alt="" />
                 </div>
                 <div className="flip-face flip-back">
                   <h3>{post.title}</h3>

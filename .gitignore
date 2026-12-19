@@ -40,5 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# QA login details (never commit)
+/docs/qa/*.local.*
+
 # local tooling
 /.claude/

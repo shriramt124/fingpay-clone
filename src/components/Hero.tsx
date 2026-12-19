@@ -1,4 +1,5 @@
 import { heroBullets, heroStats } from "@/lib/fingpay";
+import { getClientLogos } from "@/lib/content/public";
 import ActionButton from "./ActionButton";
 import HeroVideo from "./HeroVideo";
 import LogoMarquee from "./LogoMarquee";
@@ -24,7 +25,8 @@ function CheckCircle() {
   );
 }
 
-export default function Hero() {
+export default async function Hero() {
+  const logos = await getClientLogos();
   return (
     <section className="fp-hero" aria-labelledby="hero-title">
       <div className="container-narrow hero-grid">
@@ -63,7 +65,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <LogoMarquee />
+      <LogoMarquee logos={logos} />
     </section>
   );
 }

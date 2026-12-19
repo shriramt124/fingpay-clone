@@ -109,8 +109,9 @@ export default function IndustryTabs() {
           </div>
         </div>
 
-        <aside
+        <div
           className="ind-side-card"
+          role="group"
           aria-label={`${product.label} highlights`}
           key={`${industry.id}-${product.label}`}
         >
@@ -120,7 +121,7 @@ export default function IndustryTabs() {
               <li key={point}>{point}</li>
             ))}
           </ul>
-        </aside>
+        </div>
       </div>
     </div>
   );

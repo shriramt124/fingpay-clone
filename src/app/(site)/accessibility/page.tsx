@@ -43,7 +43,7 @@ export default function AccessibilityPage() {
         <h2>Ongoing work and known limitations</h2>
         <p>
           Accessibility is an ongoing effort. We test our platforms against WCAG 2.1
-          Level AA, identify gaps, and fix them on a regular schedule. Some third-party
+          Level AA, identify gaps, and fix them. Some third-party
           content, such as embedded YouTube videos, is controlled by its provider and
           may not meet every requirement. If you find something on this site that is
           hard to use, please tell us.
