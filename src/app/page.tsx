@@ -1,69 +1,134 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Hero from "@/components/Hero";
+import IndustryTabs from "@/components/IndustryTabs";
+import ApiTabs from "@/components/ApiTabs";
+import Testimonials from "@/components/Testimonials";
+import MediaGrid from "@/components/MediaGrid";
+import ProblemsCarousel from "@/components/ProblemsCarousel";
+import EcosystemTabs from "@/components/EcosystemTabs";
+import Icon from "@/components/Icon";
+import { bankLogos, impactStats, leaders } from "@/lib/fingpay";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <Hero />
+
+      <section className="industries" id="industries" aria-labelledby="industries-title">
+        <div className="container">
+          <h2 id="industries-title" className="section-title">
+            Trusted Across Diverse Industries
+          </h2>
+          <IndustryTabs />
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section className="api-section" id="solutions" aria-labelledby="api-title">
+        <div className="container">
+          <h2 id="api-title" className="section-title">
+            Our Financial API Solutions
+          </h2>
+          <ApiTabs />
         </div>
-      </main>
-    </div>
+      </section>
+
+      <Testimonials />
+
+      <MediaGrid />
+
+      <section className="about-section" id="about-us" aria-labelledby="about-title">
+        <div className="container">
+          <h2 id="about-title" className="section-title">
+            About Fingpay
+          </h2>
+          <div className="vm-grid">
+            <article className="vm-card">
+              <h3>Our Vision</h3>
+              <p>
+                To be india’s most trusted digital payments backbone – reliable at
+                scale, accessible to every community
+              </p>
+            </article>
+            <article className="vm-card">
+              <h3>Our Mission</h3>
+              <p>
+                Build a secure, always-on payments platform that’s simple to integrate
+                – enabling transparent settlements and wider digital access.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <ProblemsCarousel />
+
+      <section className="banks-section" aria-labelledby="banks-title">
+        <div className="container">
+          <h2 id="banks-title" className="banks-title">
+            Our Banking Partners
+          </h2>
+          <div className="banks-row">
+            {bankLogos.map((bank) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={bank.src} src={bank.src} alt={bank.alt} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="stats-strip" aria-label="Fingpay impact numbers">
+        <div className="container">
+          <div className="stats-grid">
+            {impactStats.map((stat) => (
+              <div className="stat-tile" key={stat.label}>
+                <span className="stat-icon" aria-hidden="true">
+                  <Icon name={stat.icon as "store" | "coins" | "building" | "pin"} />
+                </span>
+                <div className="stat-num">{stat.value}</div>
+                <p className="stat-label">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="team-section" id="leadership" aria-labelledby="team-title">
+        <div className="container">
+          <h2 id="team-title" className="section-title">
+            Meet The Minds Behind Fingpay
+          </h2>
+          <div className="team-grid">
+            {leaders.map((leader) => (
+              <article className="team-card" key={leader.name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  className="team-photo"
+                  src={leader.photo}
+                  alt={`${leader.name}, ${leader.role}`}
+                />
+                <div className="team-info">
+                  <h3 className="team-name">{leader.name}</h3>
+                  <p className="team-desc">
+                    {leader.line}
+                    <br />
+                    {leader.role}
+                  </p>
+                </div>
+                <a
+                  className="team-in"
+                  href={leader.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${leader.name} on LinkedIn`}
+                >
+                  in
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <EcosystemTabs />
+    </>
   );
 }
