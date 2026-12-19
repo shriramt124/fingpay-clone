@@ -829,7 +829,7 @@ ul {
 
 .testimonial-stars {
   margin: 0 0 8px;
-  color: #b97700;
+  color: #8f5b00;
   font-size: 16px;
   line-height: 1;
   letter-spacing: 2px;
@@ -2811,4 +2811,76 @@ body:has(.fp-dialog[open]) {
 .job-list {
   display: grid;
   gap: 16px;
+}
+
+/* Larger tap targets (RBI deck: "large, easy-to-tap buttons"; WCAG 2.5.8 needs at least 24px) */
+.fp-btn,
+.eco-tab,
+.media-control,
+.scroll-top {
+  min-height: 44px;
+}
+
+.scroll-top {
+  width: 44px;
+  height: 44px;
+}
+
+.fp-know-more {
+  min-height: 40px;
+}
+
+.testimonial-more {
+  min-height: 40px;
+  padding-top: 0;
+}
+
+.team-in {
+  width: 44px;
+  height: 44px;
+  right: 22px;
+  bottom: 22px;
+}
+
+/* The carousel dots keep their 10px look; the clickable area is 28px */
+.problem-dots {
+  gap: 0;
+}
+
+.problem-dots button {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  padding: 9px;
+  background-clip: content-box;
+}
+
+.social-row {
+  gap: 0;
+  margin-left: -9px;
+}
+
+.social-row a,
+.social-row span {
+  width: 44px;
+  height: 44px;
+}
+
+.social-row svg {
+  margin: 0;
+}
+
+.footer-col a,
+.footer-link-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+}
+
+.footer-col p a {
+  min-height: 32px;
+}
+
+.footer-links li {
+  margin: 0;
 }
